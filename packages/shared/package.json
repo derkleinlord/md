@@ -1,0 +1,15 @@
+{
+  "name": "@witch-town/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "vitest run"
+  },
+  "types": "./src/index.ts",
+  "dependencies": { "zod": "latest" },
+  "devDependencies": { "typescript": "latest", "vitest": "latest" }
+}

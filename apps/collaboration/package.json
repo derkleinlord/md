@@ -1,0 +1,19 @@
+{
+  "name": "@witch-town/collaboration",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src/server.ts --format esm --out-dir dist --sourcemap --clean",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit --pretty false"
+  },
+  "dependencies": {
+    "@hocuspocus/server": "latest",
+    "jose": "latest",
+    "pg": "latest",
+    "yjs": "latest"
+  },
+  "devDependencies": { "@types/node": "latest", "@types/pg": "latest", "tsx": "latest", "tsup": "latest", "typescript": "latest" }
+}

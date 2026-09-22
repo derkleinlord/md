@@ -1,0 +1,18 @@
+{
+  "name": "witch-town-md",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "pnpm --parallel --filter @witch-town/frontend --filter @witch-town/backend dev",
+    "dev:frontend": "pnpm --filter @witch-town/frontend dev",
+    "dev:backend": "pnpm --filter @witch-town/backend dev",
+    "start": "pm2 startOrReload ecosystem.config.cjs --update-env",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "engines": { "node": ">=22" }
+}

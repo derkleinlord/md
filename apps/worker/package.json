@@ -1,0 +1,14 @@
+{
+  "name": "@witch-town/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/worker.ts",
+    "build": "tsup src/worker.ts --format esm --out-dir dist --sourcemap --clean",
+    "start": "node dist/worker.js",
+    "typecheck": "tsc --noEmit --pretty false"
+  },
+  "dependencies": { "pg": "latest", "rrule": "latest" },
+  "devDependencies": { "@types/node": "latest", "@types/pg": "latest", "tsx": "latest", "tsup": "latest", "typescript": "latest" }
+}

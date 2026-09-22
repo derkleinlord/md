@@ -1,0 +1,10 @@
+import { Eye, KeyRound, ShieldCheck, UserRound } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { apiJson } from '../api/client';
+
+export function LoginPage(){
+  const navigate=useNavigate();const [show,setShow]=useState(false);const [pending,setPending]=useState(false);const [error,setError]=useState('');
+  const login=async(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();setPending(true);setError('');const form=new FormData(event.currentTarget);try{await apiJson('/api/auth/login',{method:'POST',body:JSON.stringify({username:form.get('username'),password:form.get('password')})});navigate('/');}catch(cause){setError(cause instanceof Error?cause.message:'Anmeldung fehlgeschlagen.');}finally{setPending(false);}};
+  return <main className="login-page"><section className="login-art"><div className="rune rune-one">✦</div><div className="rune rune-two">◇</div><div className="login-brand"><img className="login-logo" src="/witch-town-md-logo.png" alt="Witch Town Medical Department"/><p>Internes Dienstblatt</p></div><div className="security-note"><ShieldCheck/><span><strong>Geschützter Bereich</strong>Nur für autorisierte Mitarbeitende</span></div></section><section className="login-form-wrap"><form className="login-form" onSubmit={login}><span className="eyebrow violet">WILLKOMMEN ZURÜCK</span><h2>Anmelden</h2><p>Melde dich mit deinem persönlichen Zugang an.</p><label>Benutzername<div><UserRound/><input name="username" autoComplete="username" required/></div></label><label>Passwort<div><KeyRound/><input name="password" type={show?'text':'password'} autoComplete="current-password" required/><button type="button" onClick={()=>setShow(!show)} aria-label="Passwort anzeigen"><Eye/></button></div></label>{error&&<p className="login-error">{error}</p>}<button className="login-submit" disabled={pending}>{pending?'Zugang wird geprüft …':'Sicher anmelden'}</button><small>Bei Problemen mit deinem Zugang wende dich an die Administration.</small></form></section></main>;
+}
